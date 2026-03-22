@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="pt-8 md:pt-14 pb-10 bg-slate-950 min-h-screen">
+    <div class="max-w-6xl mx-auto px-5">
+
+        <!-- BAŞLIK -->
+        <div class="text-center mb-10">
+            <span class="inline-block text-emerald-400 text-xs font-semibold tracking-widest mb-2">
+                UZMANLIK ALANLARIMIZ
+            </span>
+            <h1 class="text-2xl md:text-3xl font-bold mb-3">Hizmetlerimiz</h1>
+            <p class="text-slate-300 text-xs md:text-sm max-w-2xl mx-auto">
+                Tech Yıldız Elektrik olarak endüstriyel tesisler, konut projeleri ve ticari yapılarda
+                elektrik, zayıf akım, otomasyon ve güvenlik çözümlerini profesyonel ekipmanlar ile sağlıyoruz.
+            </p>
+        </div>
+
+        <!-- GRID -->
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+            {% macro card(icon, title, desc, items) %}
+            <div class="group rounded-2xl bg-slate-900/70 backdrop-blur border border-slate-800 p-6 hover:border-emerald-500/40 hover:shadow-emerald-500/10 hover:shadow-xl transition duration-300 flex flex-col">
+                
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="h-12 w-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center group-hover:bg-emerald-500/20 transition">
+                        <i data-feather="{{ icon }}" class="w-6 h-6 text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-semibold text-sm text-white">{{ title }}</h3>
+                </div>
+
+                <p class="text-xs text-slate-300 mb-3 leading-relaxed">{{ desc }}</p>
+
+                <ul class="text-[11px] text-slate-400 space-y-1 mt-auto">
+                    {% for item in items %}
+                        <li>• {{ item }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endmacro %}
+
+            <!-- Hizmet Kartları Feather ICON → -->
+            
+            {{ card(
+                "sliders",
+                "Otomasyon Sistemleri (KNX, DALI, PLC)",
+                "Endüstriyel ve mimari projelerde KNX, DALI ve PLC tabanlı akıllı otomasyon çözümleri.",
+                [
+                    "Akıllı bina çözümleri (KNX)",
+                    "DALI aydınlatma kontrolü",
+                    "PLC kontrol panoları",
+                    "Uzaktan izleme ve raporlama"
+                ]
+            ) }}
+
+            {{ card(
+                "shield",
+                "Güvenlik Sistemleri",
+                "Kamera, kartlı geçiş ve çevre güvenliği için ileri seviye çözümler sunuyoruz.",
+                [
+                    "IP kamera sistemleri",
+                    "Kartlı geçiş – turnike",
+                    "Network altyapı çözümleri",
+                    "Uzaktan izleme sistemleri"
+                ]
+            ) }}
+
+            {{ card(
+                "alert-triangle",
+                "Yangın Algılama Sistemleri",
+                "Adresli & konvansiyonel yangın algılama uygulamaları, yönetmelik uyumlu projelendirme.",
+                [
+                    "Adresli yangın sistemleri",
+                    "Konvansiyonel algılama",
+                    "Senaryo – zon planları",
+                    "Devreye alma & raporlama"
+                ]
+            ) }}
+
+            {{ card(
+                "compass",
+                "Mimari Elektrik Projeleri",
+                "Mimariyle uyumlu elektrik, zayıf akım ve aydınlatma projelendirme.",
+                [
+                    "Aydınlatma – priz planları",
+                    "Data & zayıf akım projeleri",
+                    "As-built projelendirme",
+                    "Enerji analizleri"
+                ]
+            ) }}
+
+            {{ card(
+                "wifi",
+                "Kablosuz Güvenlik Sistemleri",
+                "Kablolama gerektirmeyen, hızlı kurulumlu güvenlik çözümleri.",
+                [
+                    "Kablosuz alarm sistemleri",
+                    "Kablosuz kameralar",
+                    "Mobil uygulama kontrolü",
+                    "RF/Wi-Fi tabanlı sensorler"
+                ]
+            ) }}
+
+            {{ card(
+                "cpu",
+                "Depo & Fabrika Elektrik İmalatları",
+                "Tüm endüstriyel altyapı, pano, kablo tavası ve saha uygulamaları.",
+                [
+                    "Pano montaj ve etiketleme",
+                    "Kablo tavası – kablolama",
+                    "Acil aydınlatma çözümleri",
+                    "PDKS – turnike entegrasyonu"
+                ]
+            ) }}
+
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    feather.replace();
+});
+</script>
+
+{% endblock %}

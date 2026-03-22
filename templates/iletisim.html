@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block content %}
+
+<meta name="csrf-token" content="{{ csrf_token() }}">
+
+<!-- ALERT KONTEYNERİ -->
+<div id="alertBox" class="fixed top-5 right-5 z-[9999] hidden"></div>
+
+<section class="py-12 md:py-16 bg-slate-950">
+    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-start">
+
+        <!-- SOL BİLGİ KISMI -->
+        <div>
+            <h1 class="text-2xl md:text-3xl font-bold mb-4">İletişim</h1>
+            <p class="text-sm md:text-base text-slate-300 mb-6">
+                Projeleriniz, teklif talepleriniz veya teknik danışmanlık ihtiyaçlarınız için bizimle iletişime geçebilirsiniz.
+            </p>
+
+            <div class="space-y-4 text-sm text-slate-100">
+
+                <p class="flex items-start gap-3">
+                    <i data-feather="map-pin" class="text-emerald-400 mt-1 w-4 h-4"></i>
+                    <span>Adres bilgisi eklenecek</span>
+                </p>
+
+                <p class="flex items-center gap-3">
+                    <i data-feather="phone" class="text-emerald-400 w-4 h-4"></i>
+                    <span>Telefon numarası eklenecek</span>
+                </p>
+
+                <p class="flex items-center gap-3">
+                    <i data-feather="mail" class="text-emerald-400 w-4 h-4"></i>
+                    <a href="mailto:info@techyildizelektrik.com" class="hover:text-emerald-300 transition">
+                        info@techyildizelektrik.com
+                    </a>
+                </p>
+
+                <p class="flex items-center gap-3">
+                    <i data-feather="clock" class="text-emerald-400 w-4 h-4"></i>
+                    <span>Pzt - Cuma 08:30 – 18:00 · Cumartesi 09:30 – 16:00 · Pazar Kapalı</span>
+                </p>
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-slate-900/80 border border-slate-700 p-4 text-xs text-slate-300">
+                <p class="font-semibold text-slate-100 mb-1">Ofis Konumu</p>
+                <p class="mb-2">
+                    Adres bilgisi eklenecek
+                </p>
+            </div>
+        </div>
+
+        <!-- FORM KISMI -->
+        <div class="rounded-2xl bg-slate-900/80 border border-slate-700 p-6 shadow-xl">
+            <h2 class="font-semibold mb-3 text-sm md:text-base">Teklif / Bilgi Formu</h2>
+
+            <form id="iletisimForm" class="space-y-4">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] text-slate-300 mb-1">Ad Soyad</label>
+                        <input name="name" type="text" required
+                            class="w-full px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-700 text-xs focus:ring-emerald-400"
+                            placeholder="Adınız Soyadınız">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-slate-300 mb-1">Telefon</label>
+                        <input name="phone" type="tel" required
+                            class="w-full px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-700 text-xs focus:ring-emerald-400"
+                            placeholder="Telefon Numaranız">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-slate-300 mb-1">E-posta</label>
+                    <input name="email" type="email" required
+                        class="w-full px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-700 text-xs focus:ring-emerald-400"
+                        placeholder="ornek@firma.com">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-slate-300 mb-1">Konu</label>
+                    <input name="subject" type="text" required
+                        class="w-full px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-700 text-xs focus:ring-emerald-400"
+                        placeholder="Proje / Teklif / Diğer">
+                </div>
+
+                <div>
+                    <label class="block text-[11px] text-slate-300 mb-1">Mesajınız</label>
+                    <textarea name="message" rows="4" required
+                        class="w-full px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-700 text-xs focus:ring-emerald-400"
+                        placeholder="Talebinizi ve proje detaylarını yazabilirsiniz."></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-semibold hover:bg-emerald-400 transition">
+                    <i data-feather="send" class="w-4 h-4"></i>
+                    Gönder
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+<!-- MODERN ALERT SCRIPT -->
+<script>
+function showAlert(type, message) {
+    const alertBox = document.getElementById("alertBox");
+
+    const colors = {
+        success: "bg-emerald-600 border-emerald-400 text-white",
+        error: "bg-red-600 border-red-400 text-white"
+    };
+
+    alertBox.innerHTML = `
+        <div class="px-4 py-3 rounded-lg border ${colors[type]} shadow-xl animate-fade-in">
+            <p class="text-sm font-medium">${message}</p>
+        </div>
+    `;
+
+    alertBox.classList.remove("hidden");
+
+    setTimeout(() => {
+        alertBox.classList.add("hidden");
+    }, 3000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    feather.replace();
+});
+</script>
+
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+</style>
+
+
+<!-- FORM GÖNDERME SCRIPT -->
+<script>
+document.getElementById("iletisimForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+    const res = await fetch("/iletisim-gonder", {
+        method: "POST",
+        headers: { "X-CSRFToken": csrfToken },
+        body: formData
+    });
+
+    const raw = await res.text();
+
+    try {
+        const data = JSON.parse(raw);
+        if (data.status === "success") {
+            showAlert("success", "Mesajınız başarıyla gönderildi!");
+            this.reset();
+        } else {
+            showAlert("error", "Gönderim hatası: " + data.message);
+        }
+    } catch (err) {
+        showAlert("error", "Sunucu JSON yerine HTML döndürdü (genelde CSRF hatası).");
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,335 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="py-12 bg-slate-950 min-h-screen px-5">
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Üst Başlık -->
+        <div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/40">
+                        <i data-feather="edit-3" class="w-5 h-5 text-emerald-400"></i>
+                    </span>
+                    Yeni Blog Yazısı Ekle
+                </h1>
+                <p class="text-xs md:text-sm text-slate-400 mt-2">
+                    Başlığı, kapak görselini ve içeriği doldurarak hızlıca yeni bir blog yazısı yayınlayabilirsin.
+                </p>
+            </div>
+
+            <a href="{{ url_for('admin_blog_listesi') }}"
+               class="inline-flex items-center gap-2 text-xs px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 hover:bg-slate-800 transition">
+                <i data-feather="list" class="w-4 h-4"></i>
+                <span>Tüm Yazıları Gör</span>
+            </a>
+        </div>
+
+        <!-- FORM CARD -->
+        <div class="bg-slate-900/80 border border-slate-800 shadow-2xl shadow-black/40 rounded-2xl p-5 md:p-7">
+
+            <!-- Küçük güvenlik info -->
+            <div class="mb-5 flex items-center gap-2 text-[11px] text-slate-400">
+                <i data-feather="shield" class="w-4 h-4 text-emerald-400"></i>
+                <span>Bu form CSRF korumalıdır ve tüm istekler güvenli oturum üzerinden işlenir.</span>
+            </div>
+
+            <form action="{{ url_for('admin_blog_ekle') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <!-- CSRF TOKENU GİZLİ INPUT -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <!-- Başlık + Slug grid -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- Başlık -->
+                    <div>
+                        <label for="title" class="text-sm text-slate-300 mb-1 block">Başlık</label>
+                        <input type="text" id="title" name="title"
+                               class="w-full bg-slate-950/70 text-white border border-slate-700 px-3 py-2 rounded-lg text-sm focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none"
+                               placeholder="Örn: Fabrika Otomasyonunda Enerji Verimliliği"
+                               required>
+                    </div>
+
+                    <!-- Slug -->
+                    <div>
+                        <label for="slug" class="text-sm text-slate-300 mb-1 block">SEO URL (Slug)</label>
+                        <input type="text" id="slug" name="slug"
+                               class="w-full bg-slate-950/70 text-white border border-slate-700 px-3 py-2 rounded-lg text-sm focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 outline-none"
+                               placeholder="otomasyon-enerji-verimliligi">
+                        <p class="text-[11px] text-slate-500 mt-1">Boş bırakırsan başlıktan otomatik üretilecek.</p>
+                    </div>
+                </div>
+
+                <!-- Kategori + Etiketler -->
+                <div class="grid md:grid-cols-2 gap-4">
+                    <!-- Kategori -->
+                    <div>
+                        <label class="text-sm text-slate-300 mb-1 block">Kategori</label>
+                        <select name="category"
+                                class="w-full bg-slate-950/70 text-white border border-slate-700 px-3 py-2 rounded-lg text-sm focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 outline-none">
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}">{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <p class="text-[11px] text-slate-500 mt-1">Yazının ait olduğu teknik alanı seç.</p>
+                    </div>
+
+                    <!-- Etiketler -->
+                    <div>
+                        <label class="text-sm text-slate-300 mb-1 block">Etiketler</label>
+                        <input type="text" name="tags"
+                               class="w-full bg-slate-950/70 text-white border border-slate-700 px-3 py-2 rounded-lg text-sm focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 outline-none"
+                               placeholder="otomasyon, plc, scada, enerji">
+                        <p class="text-[11px] text-slate-500 mt-1">Etiketleri virgülle ayırarak yaz (SEO için).</p>
+                    </div>
+                </div>
+
+                <!-- Kapak Fotoğrafı -->
+                <div>
+                    <label class="text-sm text-slate-300 mb-1 block">Kapak Fotoğrafı</label>
+
+                    <div class="bg-slate-950/70 border border-dashed border-slate-700 rounded-xl p-4 md:p-5 flex flex-col md:flex-row items-center gap-4">
+                        <div class="flex-1 text-center md:text-left">
+                            <p class="text-xs text-slate-300 font-medium mb-1">Kapak görseli yükle</p>
+                            <p class="text-[11px] text-slate-500">
+                                Desteklenen formatlar: <span class="text-slate-300">PNG, JPG, JPEG, WEBP</span> ·
+                                Önerilen oran: <span class="text-slate-300">16:9</span>
+                            </p>
+                            <button type="button" id="upload-btn"
+                                    class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 text-black text-xs font-semibold hover:bg-emerald-400 transition">
+                                <i data-feather="upload-cloud" class="w-4 h-4"></i>
+                                Kapak Fotoğrafı Seç
+                            </button>
+                            <input type="file" id="cover-upload" class="hidden" accept="image/*">
+                            <input type="hidden" name="cover" id="cover-path">
+                        </div>
+
+                        <!-- Önizleme -->
+                        <div class="w-full md:w-40">
+                            <div id="preview-wrapper" class="relative rounded-lg overflow-hidden bg-slate-900 border border-slate-700 aspect-video flex items-center justify-center text-slate-600 text-[11px]">
+                                <span id="preview-placeholder">Önizleme burada görünecek</span>
+                                <img id="preview" class="absolute inset-0 w-full h-full object-cover hidden" alt="Kapak Önizleme">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Toast -->
+                    <div id="upload-toast" class="hidden mt-3 text-[11px] px-3 py-2 rounded-lg border bg-slate-900/90 text-slate-200 flex items-center gap-2">
+                        <i id="upload-toast-icon" class="w-4 h-4"></i>
+                        <span id="upload-toast-text"></span>
+                    </div>
+                </div>
+
+                <!-- Kısa Özet -->
+                <div>
+                    <label class="text-sm text-slate-300 mb-1 block">Kısa Özet</label>
+                    <textarea name="summary" id="summary"
+                              class="w-full bg-slate-950/70 text-white border border-slate-700 px-3 py-2 rounded-lg text-sm focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 outline-none resize-y min-h-[80px]"
+                              placeholder="Yazının girişini ve değer teklifini 2-3 cümlede özetle."></textarea>
+                </div>
+
+                <!-- İçerik -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label class="text-sm text-slate-300 block">İçerik</label>
+                        <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                            <span class="inline-flex items-center gap-1">
+                                <i data-feather="type" class="w-3 h-3"></i>
+                                Otomatik yazım düzeltme aktif
+                            </span>
+                            <button type="button" id="format-content"
+                                    class="px-2 py-1 rounded-md border border-slate-700 text-slate-300 hover:bg-slate-800 transition">
+                                Metni Düzenle
+                            </button>
+                        </div>
+                    </div>
+
+                    <textarea id="content" name="content"
+                              class="w-full bg-slate-950/70 text-slate-100 border border-slate-700 px-3 py-2 rounded-lg text-sm focus:ring-1 focus:ring-emerald-400 focus:border-emerald-400 outline-none resize-y min-h-[260px]"
+                              placeholder="Blog içeriğini buraya yaz. Cümle başlarında otomatik büyük harf, fazla boşluk temizleme gibi küçük düzenlemeler yapılır."></textarea>
+
+                    <p class="text-[11px] text-slate-500 mt-1">
+                        İpucu: Yazını bitirdikten sonra yukarıdaki <span class="text-emerald-300">“Metni Düzenle”</span> butonuna basarak içerikteki
+                        <span class="text-slate-300">boşluk, satır ve cümle başı</span> düzenlemelerini otomatik yapabilirsin.
+                    </p>
+                </div>
+
+                <!-- Alt Butonlar -->
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-3 border-t border-slate-800 mt-4">
+                    <div class="text-[11px] text-slate-500 flex items-center gap-2">
+                        <i data-feather="shield" class="w-3 h-3 text-emerald-400"></i>
+                        <span>Kaydetmeden önce içeriği son kez gözden geçirmeni tavsiye ederiz.</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button"
+                                onclick="window.history.back()"
+                                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-200 text-xs hover:bg-slate-800 transition">
+                            <i data-feather="arrow-left" class="w-4 h-4"></i>
+                            İptal
+                        </button>
+
+                        <button type="submit"
+                                class="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-emerald-500 text-black text-xs font-semibold hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/30">
+                            <i data-feather="check-circle" class="w-4 h-4"></i>
+                            Blogu Yayınla
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<script>
+// Feather ikonları tazele
+document.addEventListener("DOMContentLoaded", function () {
+    if (window.feather) feather.replace();
+});
+// --------- Başlıktan otomatik slug üret ----------
+const titleInput = document.getElementById("title");
+const slugInput = document.getElementById("slug");
+
+if (titleInput && slugInput) {
+    titleInput.addEventListener("input", () => {
+        let text = titleInput.value
+            .toLowerCase()
+            .trim()
+            .replace(/ç/g, "c")
+            .replace(/ğ/g, "g")
+            .replace(/ı/g, "i")
+            .replace(/ö/g, "o")
+            .replace(/ş/g, "s")
+            .replace(/ü/g, "u")
+            .replace(/[^a-z0-9 ]/g, "") // harf rakam dışı sil
+            .replace(/\s+/g, "-"); // boşluk -> -
+
+        slugInput.value = text;
+    });
+}
+
+
+// --------- Kapak upload + CSRF ----------
+const uploadBtn = document.getElementById("upload-btn");
+const fileInput = document.getElementById("cover-upload");
+const coverPathInput = document.getElementById("cover-path");
+const previewImg = document.getElementById("preview");
+const previewPlaceholder = document.getElementById("preview-placeholder");
+const uploadToast = document.getElementById("upload-toast");
+const uploadToastText = document.getElementById("upload-toast-text");
+const csrfInput = document.querySelector('input[name="csrf_token"]');
+
+function showUploadToast(success, message) {
+    if (!uploadToast) return;
+    uploadToast.classList.remove("hidden");
+    uploadToastText.textContent = message;
+    uploadToast.classList.remove("border-red-500/60", "bg-red-500/10");
+    uploadToast.classList.remove("border-emerald-500/60", "bg-emerald-500/10");
+    if (success) {
+        uploadToast.classList.add("border-emerald-500/60", "bg-emerald-500/5");
+    } else {
+        uploadToast.classList.add("border-red-500/60", "bg-red-500/5");
+    }
+    setTimeout(() => {
+        uploadToast.classList.add("hidden");
+    }, 4000);
+}
+
+if (uploadBtn && fileInput) {
+    uploadBtn.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", async function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        // Basit client-side kontrol
+        const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+        if (!allowedTypes.includes(file.type)) {
+            showUploadToast(false, "Geçersiz dosya türü. PNG, JPG veya WEBP yükleyin.");
+            this.value = "";
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        try {
+            const res = await fetch("/admin/upload-cover", {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin",
+                headers: csrfInput ? { "X-CSRFToken": csrfInput.value } : {}
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                coverPathInput.value = data.path;
+                if (previewImg && previewPlaceholder) {
+                    previewImg.src = data.path;
+                    previewImg.classList.remove("hidden");
+                    previewPlaceholder.classList.add("hidden");
+                }
+                showUploadToast(true, "Kapak görseli başarıyla yüklendi.");
+            } else {
+                showUploadToast(false, data.error || "Yükleme sırasında bir hata oluştu.");
+            }
+        } catch (err) {
+            showUploadToast(false, "Sunucuya ulaşılamadı. Daha sonra tekrar deneyin.");
+        }
+    });
+}
+
+// --------- Basit yazım/biçim düzeltici ----------
+function smartFormat(text) {
+    if (!text) return "";
+
+    // Fazla boşlukları temizle
+    text = text.replace(/[ \t]+/g, " ");
+
+    // Boş satırları düzenle (en fazla 2 boş satır kalsın)
+    text = text.replace(/\n{3,}/g, "\n\n");
+
+    // Baş ve son boşlukları temizle
+    text = text.trim();
+
+    // Cümle başlarını büyük harfe çevir (., !, ? sonrası)
+    text = text.replace(/(^|[\.!\?]\s+)([a-zçğışöü])/g, (match, p1, p2) => {
+        return p1 + p2.toUpperCase();
+    });
+
+    // İlk harfi büyük yap
+    if (text.length > 0) {
+        text = text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    return text;
+}
+
+const contentTextarea = document.getElementById("content");
+const summaryTextarea = document.getElementById("summary");
+const formatBtn = document.getElementById("format-content");
+
+if (formatBtn && contentTextarea) {
+    formatBtn.addEventListener("click", () => {
+        contentTextarea.value = smartFormat(contentTextarea.value);
+        if (summaryTextarea) {
+            summaryTextarea.value = smartFormat(summaryTextarea.value);
+        }
+    });
+}
+
+// Blur olduğunda hafif düzeltme
+if (contentTextarea) {
+    contentTextarea.addEventListener("blur", () => {
+        contentTextarea.value = smartFormat(contentTextarea.value);
+    });
+}
+if (summaryTextarea) {
+    summaryTextarea.addEventListener("blur", () => {
+        summaryTextarea.value = smartFormat(summaryTextarea.value);
+    });
+}
+</script>
+
+{% endblock %}

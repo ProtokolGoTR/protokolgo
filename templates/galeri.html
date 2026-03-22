@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="py-16 bg-slate-950">
+    <div class="max-w-6xl mx-auto px-5">
+
+        <!-- BAŞLIK -->
+        <div class="mb-12 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/40 mb-4">
+                <i data-feather="image" class="w-4 h-4 text-emerald-300"></i>
+                <span class="text-[11px] uppercase tracking-widest text-emerald-300">Profesyonel Çalışmalar</span>
+            </div>
+
+            <h1 class="text-3xl md:text-4xl font-bold mb-3 text-white">Galeri</h1>
+            <p class="text-sm md:text-base text-slate-300 max-w-2xl mx-auto">
+                Saha çalışmalarımızdan, pano imalat süreçlerinden ve montaj – devreye alma operasyonlarımızdan
+                seçili fotoğraflar.
+            </p>
+        </div>
+
+        <!-- GALERİ GRID -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {% macro foto(src, title, desc, icon) %}
+            <div class="relative rounded-2xl overflow-hidden bg-slate-900/80 border border-slate-800 group shadow-xl shadow-black/30 hover:shadow-emerald-500/20 transition">
+                
+                <!-- FOTO -->
+                <img src="{{ src }}" alt="{{ title }}"
+                    class="w-full h-56 object-cover group-hover:scale-110 transition duration-700">
+
+                <!-- DARK GRADIENT -->
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent opacity-0 group-hover:opacity-100 transition duration-500"></div>
+
+                <!-- ICON TAG -->
+                <div class="absolute top-3 left-3 z-20 flex items-center gap-2 px-2 py-1
+                            text-[10px] font-semibold rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300">
+                    <i data-feather="{{ icon }}" class="w-3 h-3"></i>
+                    <span>{{ title }}</span>
+                </div>
+
+                <!-- AÇIKLAMA -->
+                <div class="absolute bottom-4 left-4 right-4 text-xs text-slate-200 z-20">
+                    <p class="font-semibold text-white">{{ title }}</p>
+                    <p class="text-slate-300 leading-relaxed mt-1">{{ desc }}</p>
+                </div>
+            </div>
+            {% endmacro %}
+
+            {{ foto("/static/galeri-1.jpg", "OG/AG Pano Montajı",
+                "Endüstriyel tesis pano imalat ve montaj sürecinden bir kare.",
+                "cpu") }}
+
+            {{ foto("/static/galeri-2.jpg", "Kontrol & İzleme Odası",
+                "Otomasyon ve SCADA ekranlarının bulunduğu kontrol odası.",
+                "monitor") }}
+
+            {{ foto("/static/galeri-3.jpg", "Saha Kablolama",
+                "Endüstriyel saha kablolama ve etiketleme çalışmaları.",
+                "layers") }}
+
+            {{ foto("/static/galeri-4.jpg", "Aydınlatma Çözümleri",
+                "İç ve dış mekân aydınlatma uygulamalarından bir örnek.",
+                "sun") }}
+
+            {{ foto("/static/galeri-5.jpg", "Yangın Algılama Kurulumu",
+                "Adresli yangın algılama sistemi montaj ve test aşaması.",
+                "alert-triangle") }}
+
+            {{ foto("/static/galeri-6.jpg", "Kablosuz Güvenlik Sistemleri",
+                "Kablosuz sensör ve kamera çözümlerinden bir uygulama.",
+                "wifi") }}
+
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    feather.replace();
+});
+</script>
+
+{% endblock %}

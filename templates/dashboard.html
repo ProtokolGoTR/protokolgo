@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="min-h-[calc(100vh-160px)] bg-slate-950 px-4 py-10">
+    <div class="max-w-7xl mx-auto space-y-8">
+
+        <!-- ÜST BAŞLIK -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <p class="text-xs uppercase tracking-wide text-emerald-300 mb-1">Yönetim Paneli</p>
+                <h1 class="text-2xl md:text-3xl font-semibold text-white">Tech Yıldız Elektrik Admin Dashboard</h1>
+                <p class="text-sm text-slate-400 mt-1">
+                    Hoş geldiniz, <span class="font-semibold text-emerald-300">{{ admin_username or 'Yönetici' }}</span>.
+                    Sistem özetini aşağıdan görüntüleyebilirsiniz.
+                </p>
+            </div>
+
+<div class="flex flex-wrap gap-3 text-xs">
+
+    <!-- Yeni Blog Yazısı -->
+    <a href="{{ url_for('admin_blog_ekle') }}"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 font-semibold hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/30">
+        <i data-feather="plus-circle" class="w-4 h-4"></i>
+        Yeni Blog Yazısı
+    </a>
+
+    <!-- Güvenlik Logları -->
+    <a href="{{ url_for('admin_logs') }}"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600 transition">
+        <i data-feather="shield" class="w-4 h-4"></i>
+        Güvenlik Logları
+    </a>
+
+    <!-- 💬 İletişim Mesajları (YENİ EKLENEN) -->
+    <a href="{{ url_for('admin_iletisim') }}"
+       class="relative inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-purple-600/20 text-purple-300 border border-purple-500/40 hover:bg-purple-600/30 transition shadow-lg shadow-purple-600/20">
+
+        <i data-feather="mail" class="w-4 h-4 text-purple-300"></i>
+        İletişim Mesajlarını İncele
+
+        {% if unread_messages > 0 %}
+        <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-semibold">
+            {{ unread_messages }}
+        </span>
+        {% endif %}
+    </a>
+
+</div>
+
+        </div>
+
+        <!-- KISA ÖZET KARTLAR -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
+
+            <!-- TOPLAM YAZI -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3 shadow-lg shadow-black/30">
+                <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40">
+                    <i data-feather="file-text" class="w-5 h-5 text-emerald-400"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">Toplam Yazı</p>
+                    <p class="text-xl font-semibold text-white">{{ blog_sayisi or 0 }}</p>
+                </div>
+            </div>
+
+            <!-- GÖRÜNTÜLENME -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3 shadow-lg shadow-black/30">
+                <div class="p-3 rounded-xl bg-blue-500/15 border border-blue-500/40">
+                    <i data-feather="eye" class="w-5 h-5 text-blue-400"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">Toplam Görüntülenme</p>
+                    <p class="text-xl font-semibold text-white">{{ toplam_goruntulenme or 0 }}</p>
+                </div>
+            </div>
+
+            <!-- KATEGORİ -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3 shadow-lg shadow-black/30">
+                <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40">
+                    <i data-feather="folder" class="w-5 h-5 text-amber-400"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">Kategori Sayısı</p>
+                    <p class="text-xl font-semibold text-white">{{ kategori_sayisi or 0 }}</p>
+                </div>
+            </div>
+
+            <!-- BANLI IP -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3 shadow-lg shadow-black/30">
+                <div class="p-3 rounded-xl bg-red-500/15 border border-red-500/40">
+                    <i data-feather="slash" class="w-5 h-5 text-red-400"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-slate-400">Banlı IP Sayısı</p>
+                    <p class="text-xl font-semibold text-white">{{ ban_sayisi or 0 }}</p>
+                </div>
+            </div>
+
+            <!-- 💬 MESAJ MODÜLÜ (YENİ EKLENEN) -->
+            <a href="{{ url_for('admin_iletisim') }}"
+               class="bg-slate-900/80 border border-slate-700 rounded-2xl p-4 flex items-center gap-3
+                      shadow-lg shadow-black/30 hover:bg-slate-800/80 transition cursor-pointer">
+
+                <div class="relative p-3 rounded-xl bg-purple-500/15 border border-purple-500/40">
+                    <i data-feather="mail" class="w-5 h-5 text-purple-400"></i>
+
+                    {% if unread_messages > 0 %}
+                        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center">
+                            {{ unread_messages }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <p class="text-xs text-slate-400">İletişim Mesajları</p>
+                    <p class="text-xl font-semibold text-white">{{ total_messages or 0 }}</p>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- ALT İÇERİK (Son yazılar + loglar) -->
+        <div class="grid lg:grid-cols-2 gap-6">
+            <!-- Son Yazılar -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5 shadow-xl shadow-black/40">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+                        <i data-feather="clock" class="w-4 h-4 text-emerald-400"></i> Son Eklenen Yazılar
+                    </h2>
+                    <a href="{{ url_for('admin_blog_listesi') }}" class="text-[11px] text-emerald-300 hover:text-emerald-200">Tümünü gör</a>
+                </div>
+
+                {% if son_yazilar %}
+                    <ul class="space-y-3 text-xs">
+                        {% for y in son_yazilar %}
+                            <li class="flex items-start justify-between gap-3 rounded-lg bg-slate-950/60 border border-slate-800 px-3 py-2.5">
+                                <div>
+                                    <a href="{{ url_for('blog_detay', slug=y['slug']) }}" target="_blank"
+                                       class="font-semibold text-slate-100 hover:text-emerald-300">
+                                        {{ y["title"] }}
+                                    </a>
+                                    <p class="text-[11px] text-slate-400 mt-1">
+                                        Yayın: {{ y["published_at"] or "—" }} · Görüntülenme: {{ y["views"] or 0 }}
+                                    </p>
+                                </div>
+                                <a href="{{ url_for('admin_blog_duzenle', id=y['id']) }}"
+                                   class="text-[11px] px-2 py-1 rounded-md bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600">
+                                    Düzenle
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-xs text-slate-400">Henüz blog yazısı eklenmemiş.</p>
+                {% endif %}
+            </div>
+
+            <!-- Güvenlik Logları -->
+            <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-5 shadow-xl shadow-black/40">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+                        <i data-feather="shield" class="w-4 h-4 text-emerald-400"></i> Son Giriş Denemeleri
+                    </h2>
+                    <a href="{{ url_for('admin_logs') }}" class="text-[11px] text-emerald-300 hover:text-emerald-200">Tüm logları gör</a>
+                </div>
+
+                {% if son_loginler %}
+                    <div class="space-y-2 text-[11px] max-h-72 overflow-y-auto pr-1">
+                        {% for log in son_loginler %}
+                            <div class="flex items-start gap-3 rounded-lg bg-slate-950/60 border border-slate-800 px-3 py-2">
+                                <div class="pt-0.5">
+                                    {% if log["success"] == 1 %}
+                                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/50">
+                                            <i data-feather="check" class="w-3 h-3 text-emerald-400"></i>
+                                        </span>
+                                    {% else %}
+                                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500/15 border border-red-500/50">
+                                            <i data-feather="x" class="w-3 h-3 text-red-400"></i>
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <p class="font-semibold text-slate-100">{{ log["username"] or "Bilinmiyor" }}</p>
+                                        <span class="text-[10px] text-slate-500">{{ log["timestamp"] }}</span>
+                                    </div>
+
+                                    <p class="text-slate-400 mt-0.5">
+                                        IP: <span class="font-mono">{{ log["ip_address"] }}</span>
+                                    </p>
+                                    <p class="text-slate-500 truncate">Agent: {{ log["user_agent"] }}</p>
+
+                                    {% if log["success"] == 0 and log["fail_reason"] %}
+                                        <p class="text-red-300 mt-0.5">Hata: {{ log["fail_reason"] }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-xs text-slate-400">Henüz log kaydı bulunmuyor.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    feather.replace();
+});
+</script>
+
+{% endblock %}

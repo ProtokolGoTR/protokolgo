@@ -1,0 +1,81 @@
+2026-03-21 23:01:38,360 - INFO - Server başlatılıyor...
+2026-03-21 23:01:38,406 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.35:5000
+2026-03-21 23:01:38,407 - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 23:01:38,408 - INFO -  * Restarting with stat
+2026-03-21 23:01:38,662 - INFO - Server başlatılıyor...
+2026-03-21 23:01:38,674 - WARNING -  * Debugger is active!
+2026-03-21 23:01:38,679 - INFO -  * Debugger PIN: 663-743-788
+2026-03-21 23:02:13,031 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:13] "GET / HTTP/1.1" 200 -
+2026-03-21 23:02:13,364 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:13] "GET /static/partners/siemens.png HTTP/1.1" 200 -
+2026-03-21 23:02:13,365 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:13] "GET /static/techyildizelektrik.jpg HTTP/1.1" 200 -
+2026-03-21 23:02:13,488 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:13] "GET /static/partners/oznur.png HTTP/1.1" 200 -
+2026-03-21 23:02:13,524 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:13] "GET /static/partners/legrand.png HTTP/1.1" 200 -
+2026-03-21 23:02:13,605 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:13] "GET /static/partners/samsung.png HTTP/1.1" 200 -
+2026-03-21 23:02:13,613 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:13] "GET /static/partners/osram.png HTTP/1.1" 200 -
+2026-03-21 23:02:33,597 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:33] "GET / HTTP/1.1" 200 -
+2026-03-21 23:02:33,643 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:33] "[36mGET /static/partners/siemens.png HTTP/1.1[0m" 304 -
+2026-03-21 23:02:33,644 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:33] "[33mGET /static/techyildizelektrik.jpg HTTP/1.1[0m" 404 -
+2026-03-21 23:02:33,656 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:33] "[36mGET /static/partners/legrand.png HTTP/1.1[0m" 304 -
+2026-03-21 23:02:33,676 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:33] "[36mGET /static/partners/osram.png HTTP/1.1[0m" 304 -
+2026-03-21 23:02:33,677 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:33] "[36mGET /static/partners/samsung.png HTTP/1.1[0m" 304 -
+2026-03-21 23:02:33,678 - INFO - 127.0.0.1 - - [21/Mar/2026 23:02:33] "[36mGET /static/partners/oznur.png HTTP/1.1[0m" 304 -
+2026-03-21 23:03:59,860 - INFO - Server başlatılıyor...
+2026-03-21 23:03:59,887 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.35:5000
+2026-03-21 23:03:59,888 - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 23:03:59,889 - INFO -  * Restarting with stat
+2026-03-21 23:04:00,109 - INFO - Server başlatılıyor...
+2026-03-21 23:04:00,119 - WARNING -  * Debugger is active!
+2026-03-21 23:04:00,123 - INFO -  * Debugger PIN: 663-743-788
+2026-03-21 23:08:43,391 - INFO - Server başlatılıyor...
+2026-03-21 23:08:43,427 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.35:5000
+2026-03-21 23:08:43,427 - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 23:08:43,429 - INFO -  * Restarting with stat
+2026-03-21 23:08:43,674 - INFO - Server başlatılıyor...
+2026-03-21 23:08:43,686 - WARNING -  * Debugger is active!
+2026-03-21 23:08:43,690 - INFO -  * Debugger PIN: 663-743-788
+2026-03-22 01:41:57,785 - INFO - Server başlatılıyor...
+2026-03-22 01:41:57,863 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.35:5000
+2026-03-22 01:41:57,863 - INFO - [33mPress CTRL+C to quit[0m
+2026-03-22 01:41:57,868 - INFO -  * Restarting with stat
+2026-03-22 01:41:58,124 - INFO - Server başlatılıyor...
+2026-03-22 01:41:58,134 - WARNING -  * Debugger is active!
+2026-03-22 01:41:58,141 - INFO -  * Debugger PIN: 663-743-788
+2026-03-22 01:42:09,977 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:09] "GET / HTTP/1.1" 200 -
+2026-03-22 01:42:10,058 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:10] "[33mGET /static/techyildizelektrik.jpg HTTP/1.1[0m" 404 -
+2026-03-22 01:42:10,175 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:10] "[36mGET /static/partners/siemens.png HTTP/1.1[0m" 304 -
+2026-03-22 01:42:10,328 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:10] "[36mGET /static/partners/oznur.png HTTP/1.1[0m" 304 -
+2026-03-22 01:42:10,354 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:10] "[36mGET /static/partners/legrand.png HTTP/1.1[0m" 304 -
+2026-03-22 01:42:10,366 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:10] "[36mGET /static/partners/osram.png HTTP/1.1[0m" 304 -
+2026-03-22 01:42:10,367 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:10] "[36mGET /static/partners/samsung.png HTTP/1.1[0m" 304 -
+2026-03-22 01:42:10,406 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:10] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 01:42:18,842 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:18] "[32mGET /admin HTTP/1.1[0m" 302 -
+2026-03-22 01:42:18,879 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:18] "GET /login HTTP/1.1" 200 -
+2026-03-22 01:42:18,930 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:18] "[33mGET /static/techyildizelektrik.jpg HTTP/1.1[0m" 404 -
+2026-03-22 01:42:26,033 - INFO - LOGIN: BAŞARILI | User: techyildiz | IP: 127.0.0.1 | Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWeb
+2026-03-22 01:42:26,035 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:26] "[32mPOST /login HTTP/1.1[0m" 302 -
+2026-03-22 01:42:26,081 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:26] "GET /admin HTTP/1.1" 200 -
+2026-03-22 01:42:26,130 - INFO - 127.0.0.1 - - [22/Mar/2026 01:42:26] "[33mGET /static/techyildizelektrik.jpg HTTP/1.1[0m" 404 -
+2026-03-22 01:59:02,257 - INFO - Server başlatılıyor...
+2026-03-22 01:59:02,279 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.35:5000
+2026-03-22 01:59:02,280 - INFO - [33mPress CTRL+C to quit[0m
+2026-03-22 02:01:08,840 - INFO - Server başlatılıyor...
+2026-03-22 02:01:08,859 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.35:5000
+2026-03-22 02:01:08,860 - INFO - [33mPress CTRL+C to quit[0m

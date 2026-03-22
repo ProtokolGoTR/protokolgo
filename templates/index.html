@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO: ORTALANMIŞ, DÜZ, NET -->
+<section class="bg-slate-950 pt-24 pb-16">
+  <div class="max-w-5xl mx-auto px-5 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/40 mb-4">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span class="text-[11px] uppercase tracking-[0.2em] text-emerald-300 font-medium">
+        TECH YILDIZ ELEKTRIK • ELEKTRİK & OTOMASYON
+      </span>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
+      Profesyonel <span class="text-emerald-400">elektrik, otomasyon</span> ve
+      <span class="text-emerald-300">güvenlik çözümleri</span>
+    </h1>
+
+    <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+      Konut, ticari ve endüstriyel projelerde; enerji, kontrol ve güvenlik sistemleri için
+      uçtan uca mühendislik hizmeti veriyoruz.
+    </p>
+
+    <div class="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+      <a href="/hizmetler"
+         class="px-6 py-3 rounded-full bg-emerald-500 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/30 hover:bg-emerald-400 transition">
+        Hizmetlerimizi İncele
+      </a>
+      <a href="/iletisim"
+         class="px-6 py-3 rounded-full border border-slate-500 text-white text-sm hover:bg-white hover:text-black transition">
+        Projeniz İçin Teklif Alın
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- KISA ÖZET / ETİKET ÇUBUĞU -->
+<section class="bg-slate-950 pb-10">
+  <div class="max-w-5xl mx-auto px-5">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-[11px] sm:text-xs text-slate-300">
+      <div class="py-3 rounded-xl border border-slate-800 bg-slate-900/60">
+        <div class="font-bold text-sm text-emerald-400 mb-1">OG / AG</div>
+        <div>Enerji Sistemleri</div>
+      </div>
+      <div class="py-3 rounded-xl border border-slate-800 bg-slate-900/60">
+        <div class="font-bold text-sm text-emerald-400 mb-1">OTOMASYON</div>
+        <div>KNX • DALI • PLC</div>
+      </div>
+      <div class="py-3 rounded-xl border border-slate-800 bg-slate-900/60">
+        <div class="font-bold text-sm text-emerald-400 mb-1">GÜVENLİK</div>
+        <div>Kamera • Alarm</div>
+      </div>
+      <div class="py-3 rounded-xl border border-slate-800 bg-slate-900/60">
+        <div class="font-bold text-sm text-emerald-400 mb-1">PROJE</div>
+        <div>Mimari & Uygulama</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3 ANA BAŞLIK BLOĞU: NEDEN TECH YILDIZ ELEKTRIK? -->
+<section class="bg-slate-950 pb-18">
+  <div class="max-w-6xl mx-auto px-5 py-6 sm:py-10 rounded-3xl border border-slate-800 bg-slate-900/60">
+    <div class="grid lg:grid-cols-3 gap-8 sm:gap-10">
+      <div class="flex flex-col gap-3">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/40">
+          <i data-feather="check-circle" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <h3 class="font-semibold text-base sm:text-lg text-white">Mühendislik Odaklı</h3>
+        <p class="text-sm text-slate-300">
+          Her projeyi mühendislik bakış açısıyla ele alıyor, sahada uygulanabilir ve sürdürülebilir çözümler üretiyoruz.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/40">
+          <i data-feather="zap" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <h3 class="font-semibold text-base sm:text-lg text-white">Entegre Çözümler</h3>
+        <p class="text-sm text-slate-300">
+          Elektrik, otomasyon, güvenlik ve yangın algılama sistemlerini tek çatı altında koordine ediyoruz.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500/10 border border-emerald-500/40">
+          <i data-feather="shield" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <h3 class="font-semibold text-base sm:text-lg text-white">Güvenli ve Kurumsal</h3>
+        <p class="text-sm text-slate-300">
+          Yönetmeliklere ve standartlara uygun, uzun ömürlü ve güvenli sistemler kurmayı temel ilke edindik.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- HİZMETLER: DİKEY LİSTE / STEPLER -->
+<section class="bg-slate-950 py-18">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Hizmet Başlıklarımız</h2>
+        <p class="text-sm text-slate-300">
+          Proje başlangıcından devreye alma ve bakım süreçlerine kadar uçtan uca hizmet veriyoruz.
+        </p>
+      </div>
+      <a href="/hizmetler" class="text-xs sm:text-sm text-emerald-300 hover:text-emerald-200 underline underline-offset-4">
+        Tüm hizmetleri görüntüle
+      </a>
+    </div>
+
+    <div class="space-y-4">
+      <!-- Her satır -->
+      <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="flex-shrink-0">
+          <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-[11px] sm:text-xs font-semibold text-emerald-300">
+            01
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-sm sm:text-base font-semibold text-white">
+            <i data-feather="cpu" class="w-4 h-4 text-emerald-400"></i>
+            OG / AG Enerji Sistemleri
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Trafo, pano, kablo güzergahları ve enerji dağıtımına yönelik orta ve alçak gerilim çözümleri.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="flex-shrink-0">
+          <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-[11px] sm:text-xs font-semibold text-emerald-300">
+            02
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-sm sm:text-base font-semibold text-white">
+            <i data-feather="sliders" class="w-4 h-4 text-emerald-400"></i>
+            KNX & DALI Otomasyon
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Otel, ofis, rezidans ve villalarda aydınlatma, perde/panjur, iklimlendirme otomasyon çözümleri.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="flex-shrink-0">
+          <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-[11px] sm:text-xs font-semibold text-emerald-300">
+            03
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-sm sm:text-base font-semibold text-white">
+            <i data-feather="video" class="w-4 h-4 text-emerald-400"></i>
+            Güvenlik ve Kamera Sistemleri
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            IP kamera, kayıt sistemleri, kartlı geçiş, personel takip ve alarm çözümleri.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="flex-shrink-0">
+          <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-[11px] sm:text-xs font-semibold text-emerald-300">
+            04
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-sm sm:text-base font-semibold text-white">
+            <i data-feather="alert-triangle" class="w-4 h-4 text-emerald-400"></i>
+            Yangın Algılama Sistemleri
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Adresli ve konvansiyonel yangın algılama, acil yönlendirme ve sesli anons sistemleri.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <div class="flex-shrink-0">
+          <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-[11px] sm:text-xs font-semibold text-emerald-300">
+            05
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-sm sm:text-base font-semibold text-white">
+            <i data-feather="edit" class="w-4 h-4 text-emerald-400"></i>
+            Mimari Elektrik Projeleri
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Projelendirme, keşif, metraj ve uygulama çizimleriyle sürecin tüm aşamalarında yanınızdayız.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PROJE ÖZET BLOĞU (KISA) -->
+<section class="bg-slate-950 py-16">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8 md:p-10">
+      <div class="flex flex-col md:flex-row gap-6 md:gap-10 items-start md:items-center">
+        <div class="flex-1 space-y-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-white">
+            Devam Eden ve Tamamlanan Projeler
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Konut projeleri, ticari yapılar, endüstriyel tesisler ve özel konsept projelerde elektrik ve otomasyon çözümleri üretiyoruz.
+          </p>
+        </div>
+        <div class="flex flex-row md:flex-col gap-4">
+          <div class="px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+            <div class="text-lg sm:text-xl font-bold text-emerald-400">7/24</div>
+            <div class="text-[11px] text-slate-400">Teknik Destek</div>
+          </div>
+          <div class="px-4 py-3 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+            <div class="text-lg sm:text-xl font-bold text-emerald-400">Türkiye</div>
+            <div class="text-[11px] text-slate-400">Geneli Hizmet</div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-6">
+        <a href="/projeler" class="text-xs sm:text-sm text-emerald-300 hover:text-emerald-200 underline underline-offset-4">
+          Projeler sayfasına göz atın
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÇÖZÜM ORTAKLARI – SADE BANNER KAYAR ŞERİT -->
+<section class="bg-slate-950 py-20">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <h2 class="text-2xl sm:text-3xl font-bold text-center text-white mb-10">
+      Çözüm Ortaklarımız
+    </h2>
+
+    <!-- ŞERİT ALAN -->
+    <div class="relative overflow-hidden">
+
+      <!-- KAYAN STRIP -->
+      <div class="flex items-center gap-20 animate-partner-slider select-none whitespace-nowrap">
+
+        {% set logos = [
+          "siemens.png",
+          "legrand.png",
+          "osram.png",
+          "samsung.png",
+          "oznur.png"
+        ] %}
+
+        <!-- 2 KEZ TEKRAR EDİYORUZ SONSUZ KAYMA İÇİN -->
+        {% for repeat in [1, 2] %}
+          {% for l in logos %}
+            <img src="/static/partners/{{ l }}"
+                 class="h-20 md:h-28 lg:h-32 object-contain opacity-90 hover:opacity-100 transition"
+                 alt="logo">
+          {% endfor %}
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+@keyframes partnerSlider {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-partner-slider {
+  animation: partnerSlider 18s linear infinite;
+}
+</style>
+
+
+
+<!-- SON CTA -->
+<section class="bg-slate-950 py-16 text-center">
+  <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-4">
+    Projeniz İçin Güvenilir Bir Elektrik Partneri Arıyorsanız
+  </h2>
+  <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto mb-8">
+    Tech Yıldız Elektrik ekibi, sahada tecrübesi kanıtlanmış mühendis ve teknisyen kadrosuyla yanınızda.
+  </p>
+  <a href="/iletisim"
+     class="px-10 py-4 rounded-full bg-emerald-500 text-slate-950 font-bold text-sm sm:text-base hover:bg-emerald-400 transition shadow-xl shadow-emerald-500/30">
+    İletişime Geçin
+  </a>
+</section>
+
+{% endblock %}

@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="min-h-[calc(100vh-160px)] flex items-center justify-center bg-slate-950 px-4 py-10">
+    <div class="max-w-4xl w-full grid md:grid-cols-2 gap-8">
+
+        <!-- SOL TARAF - GÜVENLİK / MARKA -->
+        <div class="hidden md:flex flex-col justify-center gap-6">
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-xs">
+                <i data-feather="shield" class="w-4 h-4"></i>
+                <span>Yönetici Paneli · Güvenli Oturum</span>
+            </div>
+
+            <h1 class="text-2xl font-semibold text-white">
+                Tech Yıldız Elektrik Yönetici Girişi
+            </h1>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Bu ekran yalnızca yetkili Tech Yıldız Elektrik yöneticileri içindir. Tüm giriş işlemleri
+                <span class="font-semibold text-emerald-300">256-bit SSL şifreleme</span> ile korunur,
+                başarısız denemeler <span class="font-semibold">IP bazlı olarak kayıt altına alınır</span>
+                ve brute-force saldırılarına karşı rate-limit uygulanır.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 text-xs text-slate-300">
+                <div class="flex items-start gap-2">
+                    <i data-feather="lock" class="w-4 h-4 text-emerald-400 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-white">256-bit Şifreleme</p>
+                        <p class="text-slate-400">Şifreler şifreli oturum üzerinden iletilir.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-2">
+                    <i data-feather="eye-off" class="w-4 h-4 text-emerald-400 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-white">Brute-Force Koruması</p>
+                        <p class="text-slate-400">Çoklu hatalı denemelerde hesap geçici kilitlenir.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-2">
+                    <i data-feather="activity" class="w-4 h-4 text-emerald-400 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-white">Oturum Güvenliği</p>
+                        <p class="text-slate-400">Oturum anahtarları güvenli şekilde yönetilir.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-2">
+                    <i data-feather="server" class="w-4 h-4 text-emerald-400 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-white">Loglama</p>
+                        <p class="text-slate-400">Giriş denemeleri güvenlik loglarına işlenir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAĞ TARAF - FORM -->
+        <div class="w-full">
+            <div class="mx-auto max-w-md bg-slate-900/90 border border-slate-700 rounded-2xl shadow-2xl shadow-black/40 p-6 md:p-8">
+                
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <p class="text-xs uppercase tracking-wide text-emerald-300 mb-1">Yönetici Girişi</p>
+                        <h2 class="text-lg font-semibold text-white">Admin Panel</h2>
+                    </div>
+                    <div class="flex items-center gap-2 text-[10px] text-slate-400">
+                        <i data-feather="shield" class="w-4 h-4 text-emerald-400"></i>
+                        <span>256-bit Güvenli</span>
+                    </div>
+                </div>
+
+                {# ALERT ALANI - JavaScript ile doldurulacak #}
+                <div id="alert-container" class="mb-4 hidden"></div>
+
+                {# BACKEND'DEN GELEN HATA (FALLBACK) #}
+                {% if error %}
+                    <div class="mb-4 text-xs flex items-start gap-2 rounded-lg border border-red-500/60 bg-red-500/10 text-red-200 px-3 py-2.5">
+                        <i data-feather="alert-circle" class="w-4 h-4 mt-0.5"></i>
+                        <p>{{ error }}</p>
+                    </div>
+                {% endif %}
+
+                {# KİLİT UYARISI #}
+                {% if locked %}
+                    <div class="mb-4 text-xs flex items-start gap-2 rounded-lg border border-amber-500/60 bg-amber-500/10 text-amber-200 px-3 py-2.5 animate-pulse">
+                        <i data-feather="lock" class="w-5 h-5 mt-0.5"></i>
+                        <div>
+                            <p class="font-semibold">Hesap Geçici Olarak Kilitlendi</p>
+                            <p class="mt-1">
+                                Güvenlik nedeniyle girişiniz geçici olarak kilitlendi.
+                                {% if remaining_text %}
+                                    <br>Yeniden denemek için: <span class="font-semibold text-amber-100">{{ remaining_text }}</span> bekleyin.
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{{ url_for('admin_login') }}" id="login-form" class="space-y-4">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <div class="space-y-1 text-xs">
+                        <label for="username" class="block text-slate-300 font-medium">Kullanıcı Adı</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-3 flex items-center text-slate-500">
+                                <i data-feather="user" class="w-4 h-4"></i>
+                            </span>
+                            <input
+                                id="username"
+                                name="username"
+                                type="text"
+                                class="w-full pl-9 pr-3 py-2.5 rounded-lg bg-slate-950/70 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition"
+                                placeholder="Yönetici kullanıcı adınız"
+                                {% if locked %}disabled{% endif %}
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="space-y-1 text-xs">
+                        <label for="password" class="block text-slate-300 font-medium">Şifre</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-3 flex items-center text-slate-500">
+                                <i data-feather="key" class="w-4 h-4"></i>
+                            </span>
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                class="w-full pl-9 pr-10 py-2.5 rounded-lg bg-slate-950/70 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition"
+                                placeholder="Yönetici şifreniz"
+                                minlength="8"
+                                {% if locked %}disabled{% endif %}
+                                required
+                            >
+                            <button type="button"
+                                    id="toggle-password"
+                                    class="absolute inset-y-0 right-3 flex items-center text-slate-500 hover:text-emerald-300 transition"
+                                    tabindex="-1">
+                                <i data-feather="eye-off" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" class="rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500" disabled>
+                            <span>Beni hatırla (güvenli cihazlarda)</span>
+                        </label>
+                    </div>
+
+                    <button
+                        type="submit"
+                        id="login-submit"
+                        class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold
+                               bg-emerald-500 text-slate-900 hover:bg-emerald-400 hover:scale-[1.02]
+                               disabled:opacity-60 disabled:cursor-not-allowed
+                               transition-all duration-200 shadow-lg shadow-emerald-500/30"
+                        {% if locked %}disabled{% endif %}
+                    >
+                        <i data-feather="log-in" class="w-4 h-4"></i>
+                        <span id="button-text">Güvenli Giriş Yap</span>
+                        <div id="loading-spinner" class="hidden">
+                            <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <p class="text-[10px] text-slate-500 text-center mt-3 leading-relaxed">
+                        Bu ekrana yalnızca yetkili personel erişebilir. İzinsiz erişim girişimleri KVKK ve ilgili kanunlar kapsamında kayıt altına alınır.
+                    </p>
+                </form>
+            </div>
+
+            <!-- GÜVENLİK BİLGİLENDİRMESİ (MOBİL) -->
+            <div class="md:hidden mt-6 text-[11px] text-slate-400 text-center space-y-2">
+                <div class="flex items-center justify-center gap-2">
+                    <i data-feather="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>256-bit SSL Şifreleme Aktif</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <i data-feather="alert-triangle" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Brute-Force Koruması · 5 Deneme Hakkı</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("login-form");
+    const submitBtn = document.getElementById("login-submit");
+    const buttonText = document.getElementById("button-text");
+    const loadingSpinner = document.getElementById("loading-spinner");
+    const alertContainer = document.getElementById("alert-container");
+    const passwordInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("toggle-password");
+
+    // Alert gösterme fonksiyonu
+    function showAlert(message, type = "error") {
+        const icons = {
+            error: '<i data-feather="x-circle" class="w-5 h-5 mt-0.5"></i>',
+            success: '<i data-feather="check-circle" class="w-5 h-5 mt-0.5"></i>',
+            warning: '<i data-feather="alert-triangle" class="w-5 h-5 mt-0.5"></i>'
+        };
+
+        const colors = {
+            error: 'border-red-500/60 bg-red-500/10 text-red-200',
+            success: 'border-emerald-500/60 bg-emerald-500/10 text-emerald-200',
+            warning: 'border-amber-500/60 bg-amber-500/10 text-amber-200'
+        };
+
+        alertContainer.innerHTML = `
+            <div class="text-xs flex items-start gap-2 rounded-lg border ${colors[type]} px-3 py-2.5 animate-shake">
+                ${icons[type]}
+                <p>${message}</p>
+            </div>
+        `;
+        alertContainer.classList.remove("hidden");
+
+        // Feather icons'u yenile
+        if (window.feather) feather.replace();
+
+        // 5 saniye sonra alert'i kaldır
+        setTimeout(() => {
+            alertContainer.classList.add("hidden");
+        }, 5000);
+    }
+
+    // Şifre göster/gizle
+    if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+            passwordInput.setAttribute("type", type);
+
+            if (window.feather) {
+                toggleBtn.innerHTML = type === "password"
+                    ? '<i data-feather="eye-off" class="w-4 h-4"></i>'
+                    : '<i data-feather="eye" class="w-4 h-4"></i>';
+                feather.replace();
+            }
+        });
+    }
+
+    // Form submit - Loading state ve validation
+    form.addEventListener("submit", function (e) {
+        // Boş alan kontrolü
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (!username || !password) {
+            e.preventDefault();
+            showAlert("⚠️ Kullanıcı adı ve şifre alanları boş bırakılamaz!", "warning");
+            return;
+        }
+
+        if (password.length < 8) {
+            e.preventDefault();
+            showAlert("⚠️ Şifre en az 8 karakter olmalıdır!", "warning");
+            return;
+        }
+
+        // Loading state
+        submitBtn.disabled = true;
+        buttonText.classList.add("hidden");
+        loadingSpinner.classList.remove("hidden");
+
+        // 10 saniye sonra tekrar enable et (timeout koruması)
+        setTimeout(() => {
+            submitBtn.disabled = false;
+            buttonText.classList.remove("hidden");
+            loadingSpinner.classList.add("hidden");
+        }, 10000);
+    });
+
+    // Sayfa yüklendiğinde URL'de hata varsa alert göster
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === 'failed') {
+        showAlert("❌ Kullanıcı adı veya şifre hatalı! Lütfen tekrar deneyin.", "error");
+    }
+});
+
+// Shake animasyonu için CSS
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    .animate-shake {
+        animation: shake 0.3s ease-in-out;
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+{% endblock %}

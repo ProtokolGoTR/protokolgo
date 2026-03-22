@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ===================== SEO ===================== -->
+
+<title>Tech Yıldız Elektrik • Elektrik, Otomasyon ve Güvenlik Sistemleri</title>
+
+<meta name="description" 
+      content="Tech Yıldız Elektrik: Profesyonel elektrik taahhüt, otomasyon, güvenlik kamera, yangın algılama ve enerji sistemleri. İstanbul ve Türkiye genelinde mühendislik çözümleri.">
+
+<meta name="keywords"
+      content="elektrik, otomasyon, KNX, DALI, elektrik taahhüt, güvenlik sistemleri, kamera sistemi, yangın algılama, OG AG, pano, PLC, mühendislik, elektrik proje, Tech Yıldız Elektrik">
+
+<meta name="author" content="Tech Yıldız Elektrik">
+<meta name="robots" content="index, follow">
+
+<!-- Canonical Link -->
+<link rel="canonical" href="https://techyildizelektrik.com/">
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+<meta property="og:title" content="Tech Yıldız Elektrik • Elektrik, Otomasyon ve Güvenlik Sistemleri">
+<meta property="og:description" content="Elektrik, otomasyon, güvenlik ve enerji projelerinde mühendislik odaklı çözümler.">
+<meta property="og:image" content="https://techyildizelektrik.com/static/og-image.jpg">
+<meta property="og:url" content="https://techyildizelektrik.com/">
+<meta property="og:type" content="website">
+
+<!-- Twitter Meta -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tech Yıldız Elektrik • Elektrik, Otomasyon ve Güvenlik Sistemleri">
+<meta name="twitter:description" content="Profesyonel elektrik, otomasyon ve güvenlik çözümleri.">
+<meta name="twitter:image" content="https://techyildizelektrik.com/static/og-image.jpg">
+
+<!-- Schema.org - İşletme Bilgisi -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Tech Yıldız Elektrik",
+  "image": "https://techyildizelektrik.com/static/og-image.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Adres bilgisi eklenecek",
+    "addressLocality": "Şehir bilgisi eklenecek",
+    "addressRegion": "Ülke bilgisi eklenecek",
+    "addressCountry": "TR"
+  },
+  "url": "https://techyildizelektrik.com",
+  "telephone": "Telefon numarası eklenecek",
+  "priceRange": "$$",
+  "servesCuisine": "",
+  "description": "Elektrik, otomasyon, güvenlik kamera, yangın algılama ve mühendislik hizmetleri."
+}
+</script>
+
+<!-- ============================================================= -->
+
+    <!-- FONT: POPPINS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FONT AWESOME (ÇAKIŞMASIZ) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- FEATHER ICONS (daha stabil CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <style>
+        * { font-family: 'Poppins', sans-serif !important; }
+        .nav-hover { transition: color .2s ease; }
+        .nav-hover:hover { color: #6ee7b7; }
+
+        .mobile-active {
+            color: #6ee7b7 !important;
+            font-weight: 600;
+        }
+
+        .dropdown-menu { min-width: 11rem; }
+        .dropdown-animate { animation: fadeIn .18s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed top-0 left-0 w-full z-50 bg-slate-950/90 backdrop-blur-xl 
+               border-b border-slate-800 shadow-lg shadow-black/20">
+    <div class="max-w-7xl mx-auto px-5">
+        <div class="flex items-center justify-between h-16">
+
+            <!-- LOGO -->
+            <a href="/" class="flex items-center gap-3 group">
+                <img src="/static/techyildizelektrik.jpg"
+                     class="h-10 w-auto rounded-lg shadow-md group-hover:scale-105 transition duration-300"
+                     alt="Tech Yıldız Elektrik Logo">
+                <span class="font-semibold tracking-wide text-sm group-hover:text-emerald-300 transition">
+                    TECHYILDIZELEKTRIK
+                </span>
+            </a>
+
+            <!-- DESKTOP MENÜ -->
+            <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium">
+
+                <!-- Kurumsal -->
+                <div class="relative">
+                    <button type="button" class="flex items-center gap-1 nav-hover"
+                            data-dropdown-toggle="dd-kurumsal">
+                        <i data-feather="briefcase" class="w-4 h-4"></i>
+                        <span>Kurumsal</span>
+                        <i data-feather="chevron-down" class="w-4 h-4 opacity-70"></i>
+                    </button>
+
+                    <div id="dd-kurumsal"
+                         class="dropdown-menu absolute left-0 mt-3 bg-slate-900 border border-slate-700 
+                                rounded-xl p-3 shadow-2xl hidden dropdown-animate">
+
+                        <a href="/hakkimizda" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="info" class="w-4 h-4"></i> Hakkımızda
+                        </a>
+
+                        <a href="/cozum-ortaklari" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="users" class="w-4 h-4"></i> Çözüm Ortakları
+                        </a>
+
+                        <a href="/projeler" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="layers" class="w-4 h-4"></i> Projeler
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hizmetler -->
+                <div class="relative">
+                    <button type="button" class="flex items-center gap-1 nav-hover"
+                            data-dropdown-toggle="dd-hizmetler">
+                        <i data-feather="tool" class="w-4 h-4"></i>
+                        <span>Hizmetler</span>
+                        <i data-feather="chevron-down" class="w-4 h-4 opacity-70"></i>
+                    </button>
+
+                    <div id="dd-hizmetler"
+                         class="dropdown-menu absolute left-0 mt-3 bg-slate-900 border border-slate-700 
+                                rounded-xl p-3 shadow-2xl hidden dropdown-animate">
+
+                        <a href="/hizmetler" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="grid" class="w-4 h-4"></i> Tüm Hizmetler
+                        </a>
+
+                        <a href="/hizmetler#otomasyon" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="cpu" class="w-4 h-4"></i> Otomasyon Sistemleri
+                        </a>
+
+                        <a href="/hizmetler#guvenlik" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="shield" class="w-4 h-4"></i> Güvenlik Sistemleri
+                        </a>
+
+                        <a href="/hizmetler#yangin" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="alert-triangle" class="w-4 h-4"></i> Yangın Algılama
+                        </a>
+
+                        <a href="/hizmetler#mimari" 
+                           class="flex items-center gap-2 text-xs px-3 py-2 hover:bg-slate-800 
+                                  hover:text-emerald-300 rounded-md transition">
+                            <i data-feather="edit-3" class="w-4 h-4"></i> Mimari Projelendirme
+                        </a>
+                    </div>
+                </div>
+
+                <a href="/galeri" class="nav-hover flex items-center gap-1">
+                    <i data-feather="image" class="w-4 h-4"></i> Galeri
+                </a>
+
+                <a href="/blog" class="nav-hover flex items-center gap-1">
+                    <i data-feather="book-open" class="w-4 h-4"></i> Blog
+                </a>
+
+                <a href="/iletisim" class="nav-hover flex items-center gap-1">
+                    <i data-feather="phone" class="w-4 h-4"></i> İletişim
+                </a>
+            </nav>
+
+            <!-- DESKTOP BUTTONS -->
+            <div class="hidden md:flex items-center gap-3">
+
+                <a href="https://doldurulacak.com" target="_blank"
+                   class="px-4 py-2 rounded-full bg-slate-800 border border-slate-700 
+                          text-xs flex items-center gap-2 hover:bg-slate-700 transition shadow">
+                    <i data-feather="shopping-bag" class="w-4 h-4"></i> Mağaza
+                </a>
+
+                <a href="/iletisim"
+                   class="px-5 py-2 rounded-full bg-emerald-500 text-slate-900 text-xs 
+                          font-semibold flex items-center gap-2 hover:bg-emerald-400 transition shadow-lg">
+                    <i data-feather="phone-call" class="w-4 h-4"></i> Teklif Al
+                </a>
+            </div>
+
+            <!-- MOBİL HAMBURGER -->
+            <button id="mobile-menu-toggle"
+                    class="md:hidden inline-flex items-center justify-center p-2 rounded-full border border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-emerald-400 transition">
+                <i data-feather="menu" class="w-5 h-5"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- MOBİL DROPDOWN MENÜ -->
+    <div id="mobile-menu"
+         class="md:hidden hidden bg-slate-950/98 border-t border-slate-800 shadow-2xl shadow-black/40">
+        <div class="px-5 py-4 space-y-4 text-sm">
+
+            <div>
+                <div class="text-xs uppercase tracking-wide text-slate-500 mb-2">Kurumsal</div>
+                <div class="flex flex-col gap-2">
+                    <a href="/hakkimizda" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="info" class="w-4 h-4"></i> <span>Hakkımızda</span>
+                    </a>
+                    <a href="/cozum-ortaklari" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="users" class="w-4 h-4"></i> <span>Çözüm Ortakları</span>
+                    </a>
+                    <a href="/projeler" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="layers" class="w-4 h-4"></i> <span>Projeler</span>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <div class="text-xs uppercase tracking-wide text-slate-500 mb-2">Hizmetler</div>
+                <div class="flex flex-col gap-2">
+                    <a href="/hizmetler" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="grid" class="w-4 h-4"></i> <span>Tüm Hizmetler</span>
+                    </a>
+                    <a href="/hizmetler#otomasyon" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="cpu" class="w-4 h-4"></i> <span>Otomasyon Sistemleri</span>
+                    </a>
+                    <a href="/hizmetler#guvenlik" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="shield" class="w-4 h-4"></i> <span>Güvenlik Sistemleri</span>
+                    </a>
+                    <a href="/hizmetler#yangin" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="alert-triangle" class="w-4 h-4"></i> <span>Yangın Algılama</span>
+                    </a>
+                    <a href="/hizmetler#mimari" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="edit-3" class="w-4 h-4"></i> <span>Mimari Projelendirme</span>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <div class="text-xs uppercase tracking-wide text-slate-500 mb-2">Diğer</div>
+                <div class="flex flex-col gap-2">
+                    <a href="/galeri" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="image" class="w-4 h-4"></i> <span>Galeri</span>
+                    </a>
+                    <a href="/blog" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="book-open" class="w-4 h-4"></i> <span>Blog</span>
+                    </a>
+                    <a href="/iletisim" class="flex items-center gap-2 text-slate-200 hover:text-emerald-300">
+                        <i data-feather="phone" class="w-4 h-4"></i> <span>İletişim</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-2 flex gap-2">
+                <a href="https://doldurulacak.com" target="_blank"
+                   class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs text-slate-100 hover:bg-slate-700 transition">
+                    <i data-feather="shopping-bag" class="w-4 h-4"></i>
+                    <span>Mağaza</span>
+                </a>
+                <a href="/iletisim"
+                   class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-full bg-emerald-500 text-xs font-semibold text-slate-900 hover:bg-emerald-400 transition">
+                    <i data-feather="phone-call" class="w-4 h-4"></i>
+                    <span>Teklif Al</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+
+<!-- ================= CONTENT ================= -->
+<main class="pt-20 pb-24 md:pb-10">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-slate-950 border-t border-slate-800 pt-14 pb-10 shadow-inner shadow-black/20">
+    <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-12">
+
+        <!-- SOL -->
+        <div>
+            <h3 class="text-lg font-semibold tracking-wider mb-3 text-white">TECHYILDIZELEKTRIK</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                Elektrik, otomasyon ve güvenlik projelerinde Türkiye genelinde anahtar teslim mühendislik çözümleri sunuyoruz.
+            </p>
+        </div>
+
+        <!-- MENÜ -->
+        <div>
+            <h4 class="text-sm font-semibold text-emerald-400 mb-4">MENÜ</h4>
+
+            <div class="grid grid-cols-2 gap-y-3 text-xs text-slate-400">
+                <a href="/" class="hover:text-emerald-300 hover:pl-1 transition">Ana Sayfa</a>
+                <a href="/hizmetler" class="hover:text-emerald-300 hover:pl-1 transition">Hizmetler</a>
+                <a href="/projeler" class="hover:text-emerald-300 hover:pl-1 transition">Projeler</a>
+                <a href="/cozum-ortaklari" class="hover:text-emerald-300 hover:pl-1 transition">Çözüm Ortakları</a>
+                <a href="/blog" class="hover:text-emerald-300 hover:pl-1 transition">Blog</a>
+                <a href="/iletisim" class="hover:text-emerald-300 hover:pl-1 transition">İletişim</a>
+            </div>
+        </div>
+
+        <!-- İLETİŞİM -->
+        <div>
+            <h4 class="text-sm font-semibold text-emerald-400 mb-4">İLETİŞİM</h4>
+
+            <p class="text-xs text-slate-400 flex gap-2 mb-2">
+                <i data-feather="map-pin" class="w-4 h-4 mt-[1px] text-emerald-400"></i>
+                <span>Adres bilgisi eklenecek</span>
+            </p>
+
+            <p class="text-xs text-slate-400 flex gap-2 mb-2">
+                <i data-feather="phone" class="w-4 h-4 mt-[1px] text-emerald-400"></i>
+                <span>Telefon numarası eklenecek</span>
+            </p>
+
+            <p class="text-xs text-slate-400 flex gap-2 mb-2">
+                <i data-feather="mail" class="w-4 h-4 mt-[1px] text-emerald-400"></i>
+                <a href="mailto:info@techyildizelektrik.com" class="hover:text-emerald-300">info@techyildizelektrik.com</a>
+            </p>
+
+            <!-- SOSYAL MEDYA - FEATHER ICONS -->
+            <div class="flex gap-4 mt-4">
+                <a href="#" class="text-slate-400 hover:text-emerald-300 transition">
+                    <i data-feather="facebook"></i>
+                </a>
+                <a href="#" class="text-slate-400 hover:text-emerald-300 transition">
+                    <i data-feather="instagram"></i>
+                </a>
+                <a href="#" class="text-slate-400 hover:text-emerald-300 transition">
+                    <i data-feather="linkedin"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center text-[11px] text-slate-500 mt-10">
+        © {{ current_year }} TECHYILDIZELEKTRIK – Tüm Hakları Saklıdır
+    </div>
+</footer>
+
+<script>
+    feather.replace();
+</script>
+
+
+
+<!-- ================= MOBİL BOTTOM MENÜ ================= -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-900/95 backdrop-blur-xl 
+            border-t border-slate-800 shadow-2xl shadow-black/40 z-50">
+    <div class="grid grid-cols-4 text-[11px] text-slate-300">
+
+        <a href="/" class="flex flex-col items-center py-2 hover:text-emerald-300 transition
+           {% if request.path == '/' %}mobile-active{% endif %}">
+            <i data-feather="home" class="w-5 h-5 mb-1"></i>
+            <span>Ana</span>
+        </a>
+
+        <a href="/hizmetler" class="flex flex-col items-center py-2 hover:text-emerald-300 transition
+           {% if 'hizmetler' in request.path %}mobile-active{% endif %}">
+            <i data-feather="sliders" class="w-5 h-5 mb-1"></i>
+            <span>Hizmet</span>
+        </a>
+
+        <a href="https://seninmagazan.com" target="_blank"
+           class="flex flex-col items-center py-2 hover:text-emerald-300 transition">
+            <i data-feather="shopping-bag" class="w-5 h-5 mb-1"></i>
+            <span>Mağaza</span>
+        </a>
+
+        <a href="/iletisim" class="flex flex-col items-center py-2 hover:text-emerald-300 transition
+           {% if 'iletisim' in request.path %}mobile-active{% endif %}">
+            <i data-feather="phone-call" class="w-5 h-5 mb-1"></i>
+            <span>Ara</span>
+        </a>
+
+    </div>
+</nav>
+
+
+<!-- ================= JS (DROPDOWNS + FEATHER + MOBİL) ================= -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Feather ikonlar
+    if (window.feather) {
+        feather.replace();
+    } else {
+        console.error("Feather Icons yüklenemedi");
+    }
+
+    // Dropdownlar (desktop)
+    const dropdownButtons = document.querySelectorAll('[data-dropdown-toggle]');
+    const dropdownMenus = {};
+
+    dropdownButtons.forEach(btn => {
+        const id = btn.getAttribute('data-dropdown-toggle');
+        const menu = document.getElementById(id);
+        if (!menu) return;
+
+        dropdownMenus[id] = menu;
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+
+            Object.keys(dropdownMenus).forEach(key => {
+                if (key !== id) dropdownMenus[key].classList.add('hidden');
+            });
+
+            menu.classList.toggle('hidden');
+
+            // Menü açılınca ikonlar tekrar kontrol
+            if (window.feather) {
+                feather.replace();
+            }
+        });
+    });
+
+    // Boşa tıklayınca tüm dropdownları kapat
+    document.addEventListener('click', () => {
+        Object.values(dropdownMenus).forEach(menu => menu.classList.add('hidden'));
+    });
+
+    // Mobil hamburger menü
+    const mobileToggle = document.getElementById("mobile-menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener("click", function (e) {
+            e.stopPropagation();
+            mobileMenu.classList.toggle("hidden");
+
+            // ikonları tazele
+            if (window.feather) {
+                feather.replace();
+            }
+        });
+
+        // mobile menü açıkken body'e tıklayınca kapat
+        document.addEventListener("click", function () {
+            if (!mobileMenu.classList.contains("hidden")) {
+                mobileMenu.classList.add("hidden");
+            }
+        });
+
+        // menü içinde tıklama bubbling engelle
+        mobileMenu.addEventListener("click", function (e) {
+            e.stopPropagation();
+        });
+    }
+});
+</script>
+<!-- ===================== ULTRA MODERN COOKIE POPUP ===================== -->
+<div id="cookiePopup" 
+     class="fixed bottom-5 right-5 w-[350px] 
+            sm:w-[380px] 
+            max-sm:left-1/2 max-sm:bottom-4 max-sm:-translate-x-1/2 
+            max-sm:w-[90%]
+            backdrop-blur-xl bg-slate-900/70 border border-slate-700/60 
+            shadow-2xl rounded-3xl p-5 
+            text-slate-100 flex flex-col gap-4 
+            animate-[fadeIn_0.6s_ease-out] z-50 hidden">
+
+    <!-- KAPAT BUTONU -->
+    <button id="cookieCloseBtn"
+            class="absolute top-3 right-3 text-slate-400 hover:text-white transition">
+        <i data-feather="x" class="w-5 h-5"></i>
+    </button>
+
+    <!-- HEADER -->
+    <div class="flex items-center gap-3">
+        <div class="p-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40">
+            <i data-feather="shield" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <h3 class="font-semibold text-white text-lg">Çerez Kullanıyoruz</h3>
+    </div>
+
+    <!-- TEXT -->
+    <p class="text-sm text-slate-300 leading-relaxed">
+        Web sitemizin güvenli çalışması ve daha iyi bir deneyim sunmak için çerezleri kullanıyoruz.
+        "Kabul Et" butonuna basarak çerez politikasını onaylıyorsunuz.
+    </p>
+
+    <!-- BUTTONS -->
+    <div class="flex flex-col sm:flex-row gap-3 mt-2">
+        <button id="cookieAcceptBtn"
+                class="flex-1 px-4 py-3 rounded-xl bg-emerald-500 text-slate-900 
+                       font-semibold text-sm shadow-lg shadow-emerald-500/30 
+                       hover:bg-emerald-400 transition">
+            Kabul Ediyorum
+        </button>
+
+        <a href="/cerez-politikasi"
+           class="flex-1 px-4 py-3 text-center rounded-xl bg-slate-800 text-slate-200 
+                  border border-slate-600 font-semibold text-sm hover:bg-slate-700 transition">
+            Detaylı Bilgi
+        </a>
+    </div>
+</div>
+
+
+<!-- ANİMASYON -->
+<style>
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+
+<!-- COOKIE SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const popup = document.getElementById("cookiePopup");
+    const acceptBtn = document.getElementById("cookieAcceptBtn");
+    const closeBtn = document.getElementById("cookieCloseBtn");
+
+    // Daha önce kabul edilmediyse popup göster
+    if (!localStorage.getItem("cookieAccepted")) {
+        setTimeout(() => {
+            popup.classList.remove("hidden");
+        }, 700);
+    }
+
+    // Kabul et
+    acceptBtn.addEventListener("click", () => {
+        popup.classList.add("hidden");
+        localStorage.setItem("cookieAccepted", "yes");
+    });
+
+    // Kapat
+    closeBtn.addEventListener("click", () => {
+        popup.classList.add("hidden");
+    });
+
+    feather.replace();
+});
+</script>
+<!-- =================================================================== -->
+<script src="https://unpkg.com/feather-icons"></script>
+<script>
+    feather.replace();
+</script>
+
+
+</body>
+</html>

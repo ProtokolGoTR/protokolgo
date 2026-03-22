@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- TOAST KUTUSU -->
+<div id="toastBox" class="fixed top-5 right-5 z-[99999] space-y-3"></div>
+
+<section class="min-h-[calc(100vh-160px)] bg-slate-950 px-4 py-10 relative">
+    <div class="max-w-7xl mx-auto space-y-8">
+
+        <!-- BAŞLIK -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <p class="text-xs uppercase tracking-wide text-emerald-300 mb-1">Yönetim Paneli</p>
+                <h1 class="text-2xl md:text-3xl font-semibold text-white">İletişim Mesajları</h1>
+                <p class="text-sm text-slate-400 mt-1">
+                    Web sitenden gelen tüm mesajları yönetebilir ve detaylarını görüntüleyebilirsin.
+                </p>
+            </div>
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600 transition text-xs">
+                <i data-feather="arrow-left" class="w-4 h-4"></i>
+                Admin Panele Dön
+            </a>
+        </div>
+
+        <!-- TABLO -->
+        <div class="bg-slate-900/80 border border-slate-700 rounded-2xl shadow-xl shadow-black/40 p-5">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+                    <i data-feather="mail" class="w-4 h-4 text-emerald-400"></i>
+                    Gelen Mesajlar
+                </h2>
+                <span class="text-[11px] text-slate-400">Toplam: {{ messages|length }}</span>
+            </div>
+
+            {% if messages %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-800 text-slate-300 text-xs uppercase tracking-wide">
+                                <th class="p-3 border-b border-slate-700">Durum</th>
+                                <th class="p-3 border-b border-slate-700">Ad Soyad</th>
+                                <th class="p-3 border-b border-slate-700">Telefon</th>
+                                <th class="p-3 border-b border-slate-700">E-posta</th>
+                                <th class="p-3 border-b border-slate-700">Konu</th>
+                                <th class="p-3 border-b border-slate-700">Mesaj</th>
+                                <th class="p-3 border-b border-slate-700">Tarih</th>
+                                <th class="p-3 border-b border-slate-700">İşlem</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for m in messages %}
+                                <tr class="border-b border-slate-800 hover:bg-slate-800/50 transition">
+
+                                    <!-- DURUM -->
+                                    <td class="p-3">
+                                        {% if m.is_read == 0 %}
+                                            <span class="px-2 py-1 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px]">Yeni</span>
+                                        {% else %}
+                                            <span class="px-2 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px]">Okundu</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td class="p-3 text-slate-200 font-semibold">{{ m.name }}</td>
+                                    <td class="p-3 text-slate-300">{{ m.phone }}</td>
+                                    <td class="p-3 text-emerald-300">{{ m.email }}</td>
+                                    <td class="p-3 text-slate-200">{{ m.subject }}</td>
+                                    <td class="p-3 text-slate-400 max-w-xs"><p class="line-clamp-2">{{ m.message }}</p></td>
+                                    <td class="p-3 text-slate-500 text-xs">{{ m.created_at }}</td>
+
+                                    <td class="p-3 space-y-1">
+
+                                        <!-- DETAY -->
+                                        <button class="viewBtn inline-flex items-center gap-1 px-3 py-1 rounded-md
+                                                       bg-blue-500/20 border border-blue-500/40 text-blue-300 text-[11px]
+                                                       hover:bg-blue-500/30 transition"
+                                            data-id="{{ m.id }}"
+                                            data-name="{{ m.name }}"
+                                            data-phone="{{ m.phone }}"
+                                            data-email="{{ m.email }}"
+                                            data-subject="{{ m.subject }}"
+                                            data-message="{{ m.message }}"
+                                            data-date="{{ m.created_at }}"
+                                            data-read="{{ m.is_read }}">
+                                            <i data-feather="eye" class="w-3 h-3"></i> Detay
+                                        </button>
+
+                                        <!-- SİL -->
+                                        <button onclick="openDeleteAlert('{{ m.id }}')"
+                                                class="inline-flex items-center gap-1 px-3 py-1 rounded-md bg-red-500/20 border border-red-500/40
+                                                       text-red-300 text-[11px] hover:bg-red-500/30 transition">
+                                            <i data-feather="trash-2" class="w-3 h-3"></i> Sil
+                                        </button>
+
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% else %}
+                <p class="text-sm text-slate-400">Henüz mesaj yok.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+<!-- DETAY MODAL -->
+<div id="detailModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[99999]">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg p-6 shadow-xl relative">
+
+        <button id="closeModal" class="absolute top-3 right-3 text-slate-400 hover:text-white">
+            <i data-feather="x" class="w-5 h-5"></i>
+        </button>
+
+        <h2 class="text-xl font-semibold text-white mb-4 flex items-center gap-2">
+            <i data-feather="mail" class="w-5 h-5 text-emerald-400"></i>
+            Mesaj Detayı
+        </h2>
+
+        <div class="space-y-3 text-sm">
+            <p><span class="text-slate-400">Ad Soyad:</span> <span class="text-white" id="dName"></span></p>
+            <p><span class="text-slate-400">Telefon:</span> <span class="text-white" id="dPhone"></span></p>
+            <p><span class="text-slate-400">E-posta:</span> <span class="text-emerald-300" id="dEmail"></span></p>
+            <p><span class="text-slate-400">Konu:</span> <span class="text-white" id="dSubject"></span></p>
+
+            <p class="text-slate-400">Mesaj:</p>
+            <div id="dMessage"
+                 class="p-3 bg-slate-800 rounded-lg border border-slate-700 text-slate-200 whitespace-pre-line text-sm"></div>
+
+            <p class="text-xs text-slate-500 mt-3">
+                Gönderim Tarihi: <span id="dDate"></span>
+            </p>
+        </div>
+
+        <div class="mt-6 flex justify-between">
+
+            <button id="markReadBtn"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs hover:bg-emerald-500/30">
+                <i data-feather="check-circle" class="w-4 h-4"></i>
+                Okundu Olarak İşaretle
+            </button>
+
+            <button id="deleteBtn"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 text-xs hover:bg-red-500/30">
+                <i data-feather="trash-2" class="w-4 h-4"></i>
+                Sil
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<!-- SİLME ALERT MODAL -->
+<div id="deleteAlert" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 z-[999999]">
+    <div class="bg-slate-900 border border-red-500/40 rounded-2xl w-full max-w-sm p-6 shadow-xl">
+
+        <h2 class="text-lg font-semibold text-red-400 mb-3 flex items-center gap-2">
+            <i data-feather="alert-triangle" class="w-5 h-5"></i>
+            Mesajı Sil?
+        </h2>
+
+        <p class="text-slate-300 text-sm mb-6">
+            Bu mesaj kalıcı olarak silinecek. İşlem geri alınamaz.
+        </p>
+
+        <div class="flex justify-end gap-3">
+            <button id="cancelDelete"
+                class="px-4 py-2 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs border border-slate-600">
+                Vazgeç
+            </button>
+
+            <button id="confirmDelete"
+                class="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-500 text-xs flex items-center gap-2">
+                <i data-feather="trash-2" class="w-4 h-4"></i>
+                Sil
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    feather.replace();
+
+    const modal = document.getElementById("detailModal");
+    const closeModal = document.getElementById("closeModal");
+    const deleteAlert = document.getElementById("deleteAlert");
+    const toastBox = document.getElementById("toastBox");
+
+    let currentMessageID = null;
+
+    function showToast(msg, icon="check-circle", color="emerald") {
+        const el = document.createElement("div");
+        el.className = `
+            flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg animate-slide-in
+            bg-${color}-600 text-white
+        `;
+        el.innerHTML = `
+            <i data-feather="${icon}" class="w-4 h-4"></i>
+            <span>${msg}</span>
+        `;
+        toastBox.appendChild(el);
+        feather.replace();
+
+        setTimeout(() => {
+            el.classList.add("animate-slide-out");
+            setTimeout(() => el.remove(), 300);
+        }, 2500);
+    }
+
+    // Detay Modal Açma
+    document.querySelectorAll(".viewBtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            currentMessageID = btn.dataset.id;
+
+            dName.innerText = btn.dataset.name;
+            dPhone.innerText = btn.dataset.phone;
+            dEmail.innerText = btn.dataset.email;
+            dSubject.innerText = btn.dataset.subject;
+            dMessage.innerText = btn.dataset.message;
+            dDate.innerText = btn.dataset.date;
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        });
+    });
+
+    closeModal.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+    });
+
+    // SİLME ALERT AÇMA
+    window.openDeleteAlert = (id) => {
+        currentMessageID = id;
+        deleteAlert.classList.remove("hidden");
+        deleteAlert.classList.add("flex");
+    };
+
+    document.getElementById("cancelDelete").addEventListener("click", () => {
+        deleteAlert.classList.add("hidden");
+        deleteAlert.classList.remove("flex");
+    });
+
+    // Alert Modal → Silme Onay
+    document.getElementById("confirmDelete").addEventListener("click", () => {
+        fetch(`/admin/iletisim-sil/${currentMessageID}`)
+            .then(() => {
+                deleteAlert.classList.add("hidden");
+                deleteAlert.classList.remove("flex");
+
+                showToast("Mesaj başarıyla silindi", "trash-2", "red");
+                setTimeout(() => location.reload(), 900);
+            });
+    });
+
+    // Detay Modal içinden sil
+    deleteBtn.addEventListener("click", () => openDeleteAlert(currentMessageID));
+
+    // Okundu İşaretleme
+    markReadBtn.addEventListener("click", () => {
+        fetch(`/admin/iletisim-okundu/${currentMessageID}`)
+            .then(() => {
+                showToast("Mesaj okundu olarak işaretlendi", "check-circle", "emerald");
+                setTimeout(() => location.reload(), 800);
+            });
+    });
+
+});
+</script>
+
+<style>
+@keyframes slide-in {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slide-out {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(40px); }
+}
+.animate-slide-in { animation: slide-in 0.35s ease-out forwards; }
+.animate-slide-out { animation: slide-out 0.35s ease-in forwards; }
+</style>
+
+{% endblock %}
